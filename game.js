@@ -110,15 +110,54 @@
     },
   };
 
+  // 日本語・英語以外の 13 言語 (i18n.js)。{name} などの差し込み位置つきの文から、game.js が使う形を作る。
+  // ない項目は英語の文言を使う
+  I18N.ja.label = '日本語';
+  I18N.en.label = 'English';
+  const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : ''));
+  for (const [code, d] of Object.entries(window.I18N_LANGS || {})) {
+    const t = Object.assign({}, I18N.en);
+    for (const [k, v] of Object.entries(d)) if (typeof v === 'string' || Array.isArray(v)) t[k] = v;
+    t.sec = (v) => fill(d.sec, { v });
+    t.pts = (n) => fill(d.pts, { n });
+    t.question = (name) => { const [a, b] = d.question.split('{name}'); return [a, name, b]; };
+    t.correct = (pts, time) => fill(d.correct, { pts, time });
+    t.answerWas = (name) => fill(d.answerWas, { name });
+    t.thatIs = (name) => fill(d.thatIs, { name });
+    t.wrong = (name) => fill(d.wrong, { name });
+    t.hint1 = (c) => fill(d.hint1, { c });
+    t.hint2 = (c) => fill(d.hint2, { c });
+    if (d.modeLabel) t.modeLabel = (dd, r) => fill(d.modeLabel, { d: dd, r });
+    t.newBest = (label, prev) => fill(d.newBest, { label, prev });
+    t.best = (label, score, time) => fill(d.best, { label, score }) + (time ? ' / ' + time : '');
+    t.reviveNote = (left) => fill(d.reviveNote, { left });
+    t.reviveSkip = (s) => fill(d.reviveSkip, { s });
+    t.revivesUsed = (n) => fill(d.revivesUsed, { n });
+    t.shareText = (mode, score, correct, time, revives) => fill(d.shareText, {
+      mode, score, correct, time, revives: revives ? fill(d.shareRevives, { n: revives }) : '',
+    });
+    I18N[code] = t;
+  }
+  const LANG_CODES = Object.keys(I18N);
+
+  // 端末の言語から選ぶ (中国語はどれも繁体字、インドネシア語の古いコード in も id に)
+  function detectLang() {
+    for (const l of navigator.languages || [navigator.language || '']) {
+      const code = String(l).toLowerCase().split('-')[0];
+      const c = code === 'in' ? 'id' : code;
+      if (I18N[c]) return c;
+    }
+    return 'en';
+  }
   let lang = 'ja';
   try {
-    lang = localStorage.getItem('kunisagashi.lang') || (/^ja\b/i.test(navigator.language || '') ? 'ja' : 'en');
+    lang = localStorage.getItem('kunisagashi.lang') || detectLang();
   } catch (e) {
-    lang = /^ja\b/i.test(navigator.language || '') ? 'ja' : 'en';
+    lang = detectLang();
   }
   if (!I18N[lang]) lang = 'en';
   const T = () => I18N[lang];
-  const nameOf = (p) => (lang === 'ja' ? p.ja : p.en);
+  const nameOf = (p) => (lang === 'ja' ? p.ja : lang === 'en' ? p.en : (p.names && p.names[lang]) || p.en);
 
   // Android アプリ(Capacitor)で動いているか。Web 版では Capacitor がないので何もしない
   const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -755,7 +794,7 @@
       if (part === name) {
         const span = document.createElement('span');
         span.id = 'q-name';
-        span.className = lang;
+        span.className = lang === 'ja' ? 'ja' : 'latin';
         span.textContent = name;
         q.append(span);
       } else {
@@ -1074,7 +1113,8 @@
   // 画面上のテキストを現在の言語で描き直す
   function applyLanguage() {
     const tr = T();
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : lang;
+    document.documentElement.dir = tr.dir === 'rtl' ? 'rtl' : 'ltr';
     document.title = tr.docTitle;
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const v = tr[el.dataset.i18n];
@@ -1082,7 +1122,7 @@
     });
     // Web Share API が使えない環境では「コピー」ボタンにする
     $('share-btn').textContent = CAN_SHARE ? tr.share : tr.copy;
-    document.querySelectorAll('#lang-switch button').forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
+    $('lang-select').value = lang;
     $('sound-btn').setAttribute('aria-label', tr.soundLabel);
     $('privacy-link').href = tr.privacyUrl;
     $('score').textContent = tr.pts(state.score);
@@ -1101,11 +1141,19 @@
     renderResultTexts();
   }
 
-  $('lang-switch').addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-lang]');
-    if (!btn || btn.dataset.lang === lang) return;
-    lang = btn.dataset.lang;
+  // 言語の選択 (15 言語。各言語はその言語の名前で表示)
+  const langSelect = $('lang-select');
+  for (const code of LANG_CODES) {
+    const opt = document.createElement('option');
+    opt.value = code;
+    opt.textContent = I18N[code].label;
+    langSelect.append(opt);
+  }
+  langSelect.addEventListener('change', () => {
+    if (!I18N[langSelect.value] || langSelect.value === lang) return;
+    lang = langSelect.value;
     try { localStorage.setItem('kunisagashi.lang', lang); } catch (err) { /* noop */ }
+    Sound.select();
     applyLanguage();
   });
 

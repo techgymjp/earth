@@ -295,22 +295,19 @@ h2 {
   gap: 4px;
   margin: -8px -8px 4px 0;
 }
-.lang-switch button {
-  padding: 4px 10px;
+.lang-switch label { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--muted); }
+.lang-switch select {
+  padding: 4px 8px;
   border-radius: 999px;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: var(--muted);
+  background: rgba(10, 18, 36, 0.9);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  font: inherit;
   font-size: 12px;
 }
-.lang-switch button.active {
-  background: rgba(79, 195, 247, 0.22);
-  border-color: var(--accent);
-  color: var(--text);
-}
-#q-name.en { margin: 0 3px 0 2px; }
-html[lang="en"] h1 { letter-spacing: 0.02em; font-size: 38px; }
-@media (max-width: 480px) { html[lang="en"] h1 { font-size: 30px; } }
+#q-name.latin { margin: 0 3px 0 2px; }
+html:not([lang="ja"]) h1 { letter-spacing: 0.02em; font-size: 38px; }
+@media (max-width: 480px) { html:not([lang="ja"]) h1 { font-size: 30px; } }
 
 /* ロード進捗 */
 .loading { margin-top: 12px; font-size: 12px; color: var(--muted); }
@@ -337,7 +334,7 @@ html[lang="en"] h1 { letter-spacing: 0.02em; font-size: 38px; }
 @media (max-height: 600px) {
   .panel { padding: 14px 14px 16px; }
   h1 { font-size: 30px; }
-  html[lang="en"] h1 { font-size: 26px; }
+  html:not([lang="ja"]) h1 { font-size: 26px; }
   .lead { font-size: 13px; margin: 2px 0 4px; }
   h2 { margin: 10px 0 6px; font-size: 12px; }
   .choice { padding: 7px 4px; font-size: 13px; }

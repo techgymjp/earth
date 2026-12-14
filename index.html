@@ -30,8 +30,9 @@
   <section id="title-screen" class="overlay">
     <div class="panel">
       <div class="lang-switch" id="lang-switch">
-        <button data-lang="ja">日本語</button>
-        <button data-lang="en">English</button>
+        <label><span aria-hidden="true">🌐</span>
+          <select id="lang-select" aria-label="Language"></select>
+        </label>
       </div>
       <h1 data-i18n="title">国探し</h1>
       <p class="lead" data-i18n="lead">地球をくるくる回して、お題の国を見つけよう！<br>全10問・タイムも計測します</p>
@@ -149,6 +150,7 @@
   <script src="ads-config.js"></script>
   <script src="build-info.js"></script>
   <script src="ads.js"></script>
+  <script src="i18n.js"></script>
   <script src="vendor/globe.gl.min.js"></script>
   <script src="data/countries.js"></script>
   <script src="game.js"></script>
