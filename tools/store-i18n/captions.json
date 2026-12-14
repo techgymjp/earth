@@ -1,5 +1,5 @@
 {
-  "_comment": "Google Play の言語ごとのスクリーンショットのキャプション (1 枚 1 文。\\n は改行位置) と、登録済みのタイトル (2026-12-14 に Check Google Play で取得。title は変えない。titleLines は改行位置だけを指定したもので、改行と空白を除くと title と同じ)。screen はゲーム画面の言語 (ゲームは日本語と英語に対応)",
+  "_comment": "Google Play の言語ごとのスクリーンショットのキャプション (1 枚 1 文。\\n は改行位置) と、登録済みのタイトル (2026-12-14 に Check Google Play で取得。title は変えない。titleLines は改行位置だけを指定したもので、改行と空白を除くと title と同じ)。screen はゲーム画面の言語 (ゲームは 15 言語に対応しているので、どの言語もその言語の画面)",
   "ja-JP": {
     "screen": "ja",
     "font": "Noto Sans JP",
@@ -26,7 +26,7 @@
     ]
   },
   "es-419": {
-    "screen": "en",
+    "screen": "es",
     "font": "Noto Sans",
     "title": "Encuentra el país: Globo 3D",
     "captions": [
@@ -38,7 +38,7 @@
     ]
   },
   "pt-BR": {
-    "screen": "en",
+    "screen": "pt",
     "font": "Noto Sans",
     "title": "Ache o País: Quiz no Globo",
     "captions": [
@@ -50,7 +50,7 @@
     ]
   },
   "de-DE": {
-    "screen": "en",
+    "screen": "de",
     "font": "Noto Sans",
     "title": "Finde das Land: Globus-Quiz",
     "captions": [
@@ -62,7 +62,7 @@
     ]
   },
   "fr-FR": {
-    "screen": "en",
+    "screen": "fr",
     "font": "Noto Sans",
     "title": "Trouvez le pays : quiz globe",
     "captions": [
@@ -74,7 +74,7 @@
     ]
   },
   "it-IT": {
-    "screen": "en",
+    "screen": "it",
     "font": "Noto Sans",
     "title": "Trova il Paese: quiz sul globo",
     "captions": [
@@ -86,7 +86,7 @@
     ]
   },
   "ko-KR": {
-    "screen": "en",
+    "screen": "ko",
     "font": "Noto Sans KR",
     "title": "나라 찾기: 3D 지구본 퀴즈",
     "captions": [
@@ -98,7 +98,7 @@
     ]
   },
   "zh-TW": {
-    "screen": "en",
+    "screen": "zh",
     "font": "Noto Sans TC",
     "title": "找國家：3D地球儀測驗",
     "captions": [
@@ -110,7 +110,7 @@
     ]
   },
   "id": {
-    "screen": "en",
+    "screen": "id",
     "font": "Noto Sans",
     "title": "Cari Negaranya: Kuis Globe",
     "captions": [
@@ -122,7 +122,7 @@
     ]
   },
   "ru-RU": {
-    "screen": "en",
+    "screen": "ru",
     "font": "Noto Sans",
     "title": "Найди страну: глобус-викторина",
     "captions": [
@@ -134,7 +134,7 @@
     ]
   },
   "vi": {
-    "screen": "en",
+    "screen": "vi",
     "font": "Noto Sans",
     "title": "Tìm quốc gia: Đố vui địa cầu",
     "captions": [
@@ -146,7 +146,7 @@
     ]
   },
   "tr-TR": {
-    "screen": "en",
+    "screen": "tr",
     "font": "Noto Sans",
     "title": "Ülkeyi Bul: Küre Bilgi Yarışı",
     "captions": [
@@ -158,7 +158,7 @@
     ]
   },
   "th": {
-    "screen": "en",
+    "screen": "th",
     "font": "Noto Sans Thai",
     "title": "หาประเทศ: ควิซลูกโลก",
     "captions": [
@@ -171,7 +171,7 @@
     "titleLines": "หาประเทศ:\nควิซลูกโลก"
   },
   "ar": {
-    "screen": "en",
+    "screen": "ar",
     "font": "Noto Sans Arabic",
     "dir": "rtl",
     "title": "ابحث عن الدولة: لغز الكرة",

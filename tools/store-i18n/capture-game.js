@@ -4,7 +4,7 @@ const OUT = process.argv[2];
   const b = await chromium.launch({ args: ['--use-gl=swiftshader','--enable-unsafe-swiftshader'] });
   const o = { noWaitAfter: true, timeout: 60000 };
   async function open(lang) {
-    const p = await b.newPage({ viewport: { width: 420, height: 747 }, deviceScaleFactor: 2, locale: lang === 'ja' ? 'ja-JP' : 'en-US' });
+    const p = await b.newPage({ viewport: { width: 420, height: 747 }, deviceScaleFactor: 2, locale: lang });
     p.on('pageerror', e => console.log('ERR', e.message));
     await p.addInitScript((l) => {
       try { localStorage.setItem('kunisagashi.lang', l); } catch (e) {}
@@ -27,7 +27,9 @@ const OUT = process.argv[2];
     }, en);
   }
   const prop = (en) => `window.__game.features.find((x) => x.properties.en === '${en}')`;
-  for (const lang of (process.argv[3] || 'ja,en').split(',')) {
+  // ゲームの言語コード (captions.json の screen)。引数で一部だけにもできる (例: ja,en)
+  const ALL = [...new Set(Object.entries(require('./captions.json')).filter(([k]) => !k.startsWith('_')).map(([, v]) => v.screen))];
+  for (const lang of (process.argv[3] ? process.argv[3].split(',') : ALL)) {
     let p = await open(lang);
     await p.evaluate(() => window.__game.globe.pointOfView({ lat: 30, lng: 120, altitude: 2.4 }));
     await p.waitForTimeout(1200);
