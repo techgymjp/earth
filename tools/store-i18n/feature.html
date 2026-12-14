@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>feature graphic (i18n)</title>
+<!--
+  Google Play 用フィーチャーグラフィック (1024×500) の合成ページ (言語別)。
+  ?locale=ja-JP&globe=地球の画像 (globe.html で作る) の URL&fonts=Noto フォントの置き場所
+  タイトルは captions.json の title (Google Play に登録済みのタイトル)。アラビア語は左右を入れ替える。
+-->
+<style>
+  html, body { margin: 0; width: 1024px; height: 500px; overflow: hidden; background: #000; color: #fff; }
+  .sky { position: absolute; inset: 0; background: url('../../img/night-sky.png') center / cover; }
+  #globe { position: absolute; top: -95px; width: 690px; height: 690px; right: -95px; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.6) 40%, rgba(0,0,0,0) 66%); }
+  .text { position: absolute; left: 56px; top: 0; bottom: 0; width: 520px; display: flex; flex-direction: column; justify-content: center; }
+  h1 {
+    margin: 0; font-weight: 800; line-height: 1.18; padding: 0.08em 0; white-space: pre-line;
+    background: linear-gradient(90deg, #8fd8ff, #b6ffcf); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  /* 右から左の言語: 地球を左、文字を右に */
+  .rtl #globe { right: auto; left: -95px; transform: scaleX(1); }
+  .rtl .shade { background: linear-gradient(270deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.6) 40%, rgba(0,0,0,0) 66%); }
+  .rtl .text { left: auto; right: 56px; text-align: right; }
+</style>
+</head>
+<body>
+  <div class="sky"></div>
+  <img id="globe" alt="">
+  <div class="shade"></div>
+  <div class="text"><h1 id="title"></h1></div>
+  <script>
+    (async () => {
+      const q = new URLSearchParams(location.search);
+      const locale = q.get('locale');
+      const fonts = q.get('fonts') || '/.fonts';
+      const data = await (await fetch('captions.json')).json();
+      const c = data[locale];
+      const pkg = c.font.toLowerCase().replace(/ /g, '-');
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = `${fonts}/${pkg}/800.css`;
+      document.head.append(link);
+      await new Promise((r) => { link.onload = r; link.onerror = r; });
+      document.documentElement.lang = locale;
+      // 文字の向きは文字の要素だけに付ける (ページ全体を右から左にするとはみ出しが起きるため)
+      document.body.classList.toggle('rtl', c.dir === 'rtl');
+      const h1 = document.getElementById('title');
+      h1.style.fontFamily = `"${c.font}", sans-serif`;
+      h1.dir = c.dir || 'ltr';
+      // 韓国語は単語の途中で改行しない
+      if (locale === 'ko-KR') h1.style.wordBreak = 'keep-all';
+      // 改行位置を指定した titleLines があればそれを使う (文字は title と同じ)
+      const norm = (t) => t.replace(/[\n ]/g, '');
+      if (c.titleLines && norm(c.titleLines) !== norm(c.title)) throw new Error('titleLines が title と違う');
+      h1.textContent = c.titleLines || c.title;
+      await document.fonts.load(`800 60px "${c.font}"`, c.title);
+      await document.fonts.ready;
+      // 3 行までに収まる大きさにする
+      let size = 86;
+      h1.style.fontSize = size + 'px';
+      const box = document.querySelector('.text');
+      while (size > 30 && (h1.scrollWidth > box.clientWidth || h1.offsetHeight > Math.min(box.clientHeight - 80, size * 1.18 * 3 + size * 0.2))) {
+        size -= 2;
+        h1.style.fontSize = size + 'px';
+      }
+      const img = document.getElementById('globe');
+      await new Promise((r) => { img.onload = r; img.src = q.get('globe'); });
+      window.__fontOk = document.fonts.check(`800 60px "${c.font}"`, c.title);
+      window.__ready = true;
+    })();
+  </script>
+</body>
+</html>

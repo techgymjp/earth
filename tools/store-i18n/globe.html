@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>globe</title>
+<!-- フィーチャーグラフィック用の地球 (背景透過・日本を緑に)。690×690 で撮る -->
+<style>html, body { margin: 0; width: 690px; height: 690px; overflow: hidden; background: transparent; }</style>
+</head>
+<body>
+  <div id="globe"></div>
+  <script src="../../vendor/globe.gl.min.js"></script>
+  <script src="../../data/countries.js"></script>
+  <script>
+    const japan = window.COUNTRIES.features.filter((f) => f.properties.en === 'Japan');
+    const g = new Globe(document.getElementById('globe'), { rendererConfig: { preserveDrawingBuffer: true, alpha: true } })
+      .width(690).height(690)
+      .backgroundColor('rgba(0,0,0,0)')
+      .globeImageUrl('../../img/earth-blue-marble.jpg')
+      .bumpImageUrl('../../img/earth-topology.png')
+      .atmosphereColor('#7cc4ff').atmosphereAltitude(0.18)
+      .polygonsData(japan)
+      .polygonCapColor(() => 'rgba(61, 220, 132, 0.6)')
+      .polygonSideColor(() => null)
+      .polygonStrokeColor(() => '#3ddc84')
+      .polygonAltitude(0.01)
+      .pointOfView({ lat: 28, lng: 125, altitude: 1.55 });
+    g.renderer().setPixelRatio(1);
+    g.onGlobeReady(() => setTimeout(() => { window.__ready = true; }, 2000));
+  </script>
+</body>
+</html>

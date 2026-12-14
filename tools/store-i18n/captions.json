@@ -1,0 +1,186 @@
+{
+  "_comment": "Google Play の言語ごとのスクリーンショットのキャプション (1 枚 1 文。\\n は改行位置) と、登録済みのタイトル (2026-12-14 に Check Google Play で取得。title は変えない。titleLines は改行位置だけを指定したもので、改行と空白を除くと title と同じ)。screen はゲーム画面の言語 (ゲームは日本語と英語に対応)",
+  "ja-JP": {
+    "screen": "ja",
+    "font": "Noto Sans JP",
+    "title": "国探し：3D地球儀で国当て！世界地図・地理クイズ",
+    "captions": [
+      "リアルな地球儀を回して\n国を探そう",
+      "お題の国を見つけて\nタップ",
+      "早く見つけるほど\n高得点",
+      "まちがえた国の\n名前もわかる",
+      "全10問の\nタイムアタック"
+    ],
+    "titleLines": "国探し：\n3D地球儀で国当て！\n世界地図・地理クイズ"
+  },
+  "en-US": {
+    "screen": "en",
+    "font": "Noto Sans",
+    "title": "Find the Country: Globe Quiz",
+    "captions": [
+      "Spin a realistic globe to find countries",
+      "Find the country and tap it",
+      "Find it faster to score higher",
+      "Wrong taps show the country's name",
+      "A 10-question time attack"
+    ]
+  },
+  "es-419": {
+    "screen": "en",
+    "font": "Noto Sans",
+    "title": "Encuentra el país: Globo 3D",
+    "captions": [
+      "Gira un globo realista y encuentra países",
+      "Encuentra el país y tócalo",
+      "Cuanto más rápido, más puntos",
+      "Si fallas, verás el país que tocaste",
+      "Contrarreloj de 10 preguntas"
+    ]
+  },
+  "pt-BR": {
+    "screen": "en",
+    "font": "Noto Sans",
+    "title": "Ache o País: Quiz no Globo",
+    "captions": [
+      "Gire um globo realista e ache países",
+      "Ache o país e toque nele",
+      "Quanto mais rápido, mais pontos",
+      "Ao errar, veja o país que você tocou",
+      "Contra o relógio com 10 perguntas"
+    ]
+  },
+  "de-DE": {
+    "screen": "en",
+    "font": "Noto Sans",
+    "title": "Finde das Land: Globus-Quiz",
+    "captions": [
+      "Dreh den realistischen Globus und finde Länder",
+      "Finde das Land und tippe darauf",
+      "Je schneller, desto mehr Punkte",
+      "Bei Fehlern siehst du den Ländernamen",
+      "Zeitrennen mit 10 Fragen"
+    ]
+  },
+  "fr-FR": {
+    "screen": "en",
+    "font": "Noto Sans",
+    "title": "Trouvez le pays : quiz globe",
+    "captions": [
+      "Faites tourner un globe réaliste pour trouver des pays",
+      "Trouvez le pays et touchez-le",
+      "Plus vous êtes rapide, plus vous marquez",
+      "En cas d'erreur, le nom du pays s'affiche",
+      "Un contre-la-montre de 10 questions"
+    ]
+  },
+  "it-IT": {
+    "screen": "en",
+    "font": "Noto Sans",
+    "title": "Trova il Paese: quiz sul globo",
+    "captions": [
+      "Ruota un globo realistico e trova i Paesi",
+      "Trova il Paese e toccalo",
+      "Più sei veloce, più punti fai",
+      "Se sbagli, vedi il nome del Paese toccato",
+      "Sfida a tempo con 10 domande"
+    ]
+  },
+  "ko-KR": {
+    "screen": "en",
+    "font": "Noto Sans KR",
+    "title": "나라 찾기: 3D 지구본 퀴즈",
+    "captions": [
+      "실감 나는 지구본을 돌려 나라를 찾아요",
+      "문제의 나라를 찾아 탭하세요",
+      "빨리 찾을수록 높은 점수",
+      "틀리면 누른 나라의 이름을 알려줘요",
+      "10문제 타임어택"
+    ]
+  },
+  "zh-TW": {
+    "screen": "en",
+    "font": "Noto Sans TC",
+    "title": "找國家：3D地球儀測驗",
+    "captions": [
+      "轉動逼真的地球儀\n尋找國家",
+      "找到題目中的國家\n並點擊",
+      "越快找到分數越高",
+      "答錯也會顯示\n點到的國家名稱",
+      "10題計時挑戰"
+    ]
+  },
+  "id": {
+    "screen": "en",
+    "font": "Noto Sans",
+    "title": "Cari Negaranya: Kuis Globe",
+    "captions": [
+      "Putar globe realistis dan cari negaranya",
+      "Temukan negaranya lalu ketuk",
+      "Makin cepat, makin tinggi skornya",
+      "Saat salah, nama negara yang diketuk ditampilkan",
+      "Adu cepat 10 soal"
+    ]
+  },
+  "ru-RU": {
+    "screen": "en",
+    "font": "Noto Sans",
+    "title": "Найди страну: глобус-викторина",
+    "captions": [
+      "Вращайте реалистичный глобус и ищите страны",
+      "Найдите страну и коснитесь её",
+      "Чем быстрее, тем больше очков",
+      "При ошибке видно, какую страну вы нажали",
+      "10 вопросов на время"
+    ]
+  },
+  "vi": {
+    "screen": "en",
+    "font": "Noto Sans",
+    "title": "Tìm quốc gia: Đố vui địa cầu",
+    "captions": [
+      "Xoay quả địa cầu chân thực để tìm quốc gia",
+      "Tìm quốc gia và chạm vào đó",
+      "Càng nhanh càng được nhiều điểm",
+      "Chạm sai sẽ hiện tên quốc gia đó",
+      "Thử thách tính giờ 10 câu"
+    ]
+  },
+  "tr-TR": {
+    "screen": "en",
+    "font": "Noto Sans",
+    "title": "Ülkeyi Bul: Küre Bilgi Yarışı",
+    "captions": [
+      "Gerçekçi küreyi çevir, ülkeleri bul",
+      "Ülkeyi bul ve dokun",
+      "Ne kadar hızlı, o kadar çok puan",
+      "Yanlış dokununca ülkenin adını görürsün",
+      "10 soruluk zamana karşı yarış"
+    ]
+  },
+  "th": {
+    "screen": "en",
+    "font": "Noto Sans Thai",
+    "title": "หาประเทศ: ควิซลูกโลก",
+    "captions": [
+      "หมุนลูกโลกสมจริง\nเพื่อหาประเทศ",
+      "หาประเทศตามโจทย์\nแล้วแตะเลย",
+      "ยิ่งหาเร็ว ยิ่งได้คะแนนสูง",
+      "แตะผิดก็รู้ชื่อประเทศนั้น",
+      "จับเวลา 10 ข้อ"
+    ],
+    "titleLines": "หาประเทศ:\nควิซลูกโลก"
+  },
+  "ar": {
+    "screen": "en",
+    "font": "Noto Sans Arabic",
+    "dir": "rtl",
+    "title": "ابحث عن الدولة: لغز الكرة",
+    "captions": [
+      "أدِر كرة أرضية واقعية وابحث عن الدول",
+      "ابحث عن الدولة واضغط عليها",
+      "كلما كنت أسرع زادت نقاطك",
+      "عند الخطأ يظهر اسم الدولة التي ضغطتها",
+      "تحدٍّ بالوقت من 10 أسئلة"
+    ]
+  }
+}

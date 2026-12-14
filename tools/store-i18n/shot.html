@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>store shot (i18n)</title>
+<!--
+  Google Play 用スクリーンショット (1080×1920) の合成ページ (言語別)。
+  ?locale=ja-JP&n=1&img=ゲーム画面の URL&fonts=Noto フォント (@fontsource) の置き場所
+  キャプションは captions.json から読む。README.md を参照。
+-->
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; }
+  body { background: radial-gradient(ellipse at 50% 0%, #1b3f86 0%, #0a1733 45%, #030814 100%); color: #fff; text-align: center; }
+  .cap { position: absolute; left: 56px; right: 56px; top: 60px; height: 300px; display: flex; align-items: center; justify-content: center; }
+  h1 {
+    margin: 0; font-weight: 800; line-height: 1.22;
+    background: linear-gradient(90deg, #8fd8ff, #b6ffcf); -webkit-background-clip: text; background-clip: text; color: transparent;
+    padding: 0.08em 0; /* タイ語などの上下の記号が切れないように */
+    white-space: pre-line; /* \n で改行 */
+  }
+  .shot {
+    position: absolute; left: 120px; top: 400px; width: 840px; height: 1494px;
+    border-radius: 44px; overflow: hidden;
+    box-shadow: 0 0 0 6px rgba(160, 200, 255, 0.35), 0 30px 80px rgba(0, 0, 0, 0.6);
+  }
+  .shot img { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+  <div class="cap"><h1 id="cap"></h1></div>
+  <div class="shot"><img id="img" alt=""></div>
+  <script>
+    (async () => {
+      const q = new URLSearchParams(location.search);
+      const locale = q.get('locale');
+      const n = Number(q.get('n'));
+      const fonts = q.get('fonts') || '/.fonts';
+      const data = await (await fetch('captions.json')).json();
+      const c = data[locale];
+      const pkg = c.font.toLowerCase().replace(/ /g, '-');
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = `${fonts}/${pkg}/800.css`;
+      document.head.append(link);
+      await new Promise((r) => { link.onload = r; link.onerror = r; });
+      document.documentElement.lang = locale;
+      // 文字の向きは文字の要素だけに付ける (ページ全体を右から左にするとはみ出しが起きるため)
+      document.body.classList.toggle('rtl', c.dir === 'rtl');
+      const h1 = document.getElementById('cap');
+      h1.style.fontFamily = `"${c.font}", sans-serif`;
+      h1.dir = c.dir || 'ltr';
+      // 韓国語は単語の途中で改行しない
+      if (locale === 'ko-KR') h1.style.wordBreak = 'keep-all';
+      h1.textContent = c.captions[n - 1];
+      await document.fonts.load(`800 80px "${c.font}"`, h1.textContent);
+      await document.fonts.ready;
+      // 2 行までに収まる大きさにする
+      let size = 92;
+      h1.style.fontSize = size + 'px';
+      const box = document.querySelector('.cap');
+      while (size > 40 && (h1.scrollHeight > box.clientHeight || h1.scrollWidth > box.clientWidth || h1.getClientRects().length && h1.offsetHeight > size * 1.22 * 2 + size * 0.2)) {
+        size -= 2;
+        h1.style.fontSize = size + 'px';
+      }
+      const img = document.getElementById('img');
+      await new Promise((r) => { img.onload = r; img.src = q.get('img'); });
+      window.__fontOk = document.fonts.check(`800 80px "${c.font}"`, h1.textContent);
+      window.__ready = true;
+    })();
+  </script>
+</body>
+</html>
