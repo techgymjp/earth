@@ -61,7 +61,7 @@
       reviveFail: '広告を読み込めませんでした', revived: 'ハートが1つ回復しました！',
       revivesUsed: (n) => `ハート回復 ${n}回`,
       share: 'シェア', copy: 'コピー', postX: '𝕏 でポスト', copied: 'コピーしました',
-      shareText: (mode, score, correct, time, revives) => `🌏 国探し【${mode}】で ${score}点！（${correct}/10問正解・タイム ${time}${revives ? `・ハート回復${revives}回` : ''}）\n#国探し`,
+      shareText: (mode, score, correct, time, revives) => `🌏 国探し【${mode}】で ${score}点！（${correct}/10問正解・タイム ${time}${revives ? `・ハート回復${revives}回` : ''}）\n#国探し #techgym`,
     },
     en: {
       docTitle: 'Find the Country | Spin the globe and find the country',
@@ -106,7 +106,7 @@
       reviveFail: "Couldn't load an ad", revived: 'One heart recovered!',
       revivesUsed: (n) => `Hearts recovered: ${n}`,
       share: 'Share', copy: 'Copy', postX: 'Post on 𝕏', copied: 'Copied!',
-      shareText: (mode, score, correct, time, revives) => `🌏 Find the Country [${mode}]: ${score} pts! (${correct}/10 correct, ${time}${revives ? `, ${revives} heart${revives > 1 ? 's' : ''} recovered` : ''})\n#FindTheCountry`,
+      shareText: (mode, score, correct, time, revives) => `🌏 Find the Country [${mode}]: ${score} pts! (${correct}/10 correct, ${time}${revives ? `, ${revives} heart${revives > 1 ? 's' : ''} recovered` : ''})\n#FindTheCountry #techgym`,
     },
   };
 
@@ -1066,8 +1066,8 @@
 
   // ---------------------------------------------------------------- シェア
   const CAN_SHARE = NATIVE || typeof navigator.share === 'function';
-  // シェアするURL (ゲームの紹介記事)
-  const SHARE_URL = 'https://techgym.jp/column/claude-code-game-earth/';
+  // シェアするURL (Web 版のゲーム。GitHub Pages)
+  const SHARE_URL = 'https://techgymjp.github.io/earth/';
   const shareUrl = () => SHARE_URL;
   function shareText() {
     const r = state.lastResult;

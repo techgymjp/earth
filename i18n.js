@@ -25,7 +25,7 @@ window.I18N_LANGS = {
     reviveWatch: '▶ Ver anuncio y recuperar', reviveSkip: 'Rendirse ({s})', reviveLoading: 'Cargando anuncio…',
     reviveFail: 'No se pudo cargar el anuncio', revived: '¡Recuperaste un corazón!', revivesUsed: 'Corazones recuperados: {n}',
     share: 'Compartir', copy: 'Copiar', postX: 'Publicar en 𝕏', copied: '¡Copiado!',
-    shareText: '🌏 Encuentra el país [{mode}]: ¡{score} pts! ({correct}/10 aciertos, {time}{revives})\n#FindTheCountry', shareRevives: ', {n} corazones recuperados',
+    shareText: '🌏 Encuentra el país [{mode}]: ¡{score} pts! ({correct}/10 aciertos, {time}{revives})\n#FindTheCountry #techgym', shareRevives: ', {n} corazones recuperados',
   },
   pt: {
     label: 'Português',
@@ -50,7 +50,7 @@ window.I18N_LANGS = {
     reviveWatch: '▶ Ver anúncio e recuperar', reviveSkip: 'Desistir ({s})', reviveLoading: 'Carregando anúncio…',
     reviveFail: 'Não foi possível carregar o anúncio', revived: 'Você recuperou um coração!', revivesUsed: 'Corações recuperados: {n}',
     share: 'Compartilhar', copy: 'Copiar', postX: 'Postar no 𝕏', copied: 'Copiado!',
-    shareText: '🌏 Ache o País [{mode}]: {score} pts! ({correct}/10 acertos, {time}{revives})\n#FindTheCountry', shareRevives: ', {n} corações recuperados',
+    shareText: '🌏 Ache o País [{mode}]: {score} pts! ({correct}/10 acertos, {time}{revives})\n#FindTheCountry #techgym', shareRevives: ', {n} corações recuperados',
   },
   de: {
     label: 'Deutsch',
@@ -75,7 +75,7 @@ window.I18N_LANGS = {
     reviveWatch: '▶ Werbung ansehen', reviveSkip: 'Aufgeben ({s})', reviveLoading: 'Werbung wird geladen…',
     reviveFail: 'Werbung konnte nicht geladen werden', revived: 'Ein Herz zurückbekommen!', revivesUsed: 'Herzen zurückgeholt: {n}',
     share: 'Teilen', copy: 'Kopieren', postX: 'Auf 𝕏 posten', copied: 'Kopiert!',
-    shareText: '🌏 Finde das Land [{mode}]: {score} Pkt.! ({correct}/10 richtig, {time}{revives})\n#FindTheCountry', shareRevives: ', {n} Herzen zurückgeholt',
+    shareText: '🌏 Finde das Land [{mode}]: {score} Pkt.! ({correct}/10 richtig, {time}{revives})\n#FindTheCountry #techgym', shareRevives: ', {n} Herzen zurückgeholt',
   },
   fr: {
     label: 'Français',
@@ -100,7 +100,7 @@ window.I18N_LANGS = {
     reviveWatch: '▶ Regarder une pub', reviveSkip: 'Abandonner ({s})', reviveLoading: 'Chargement de la pub…',
     reviveFail: 'Impossible de charger la pub', revived: 'Un cœur récupéré !', revivesUsed: 'Cœurs récupérés : {n}',
     share: 'Partager', copy: 'Copier', postX: 'Publier sur 𝕏', copied: 'Copié !',
-    shareText: '🌏 Trouvez le pays [{mode}] : {score} pts ! ({correct}/10 bonnes réponses, {time}{revives})\n#FindTheCountry', shareRevives: ', {n} cœurs récupérés',
+    shareText: '🌏 Trouvez le pays [{mode}] : {score} pts ! ({correct}/10 bonnes réponses, {time}{revives})\n#FindTheCountry #techgym', shareRevives: ', {n} cœurs récupérés',
   },
   it: {
     label: 'Italiano',
@@ -125,7 +125,7 @@ window.I18N_LANGS = {
     reviveWatch: '▶ Guarda l’annuncio', reviveSkip: 'Rinuncia ({s})', reviveLoading: 'Caricamento annuncio…',
     reviveFail: 'Impossibile caricare l’annuncio', revived: 'Hai recuperato un cuore!', revivesUsed: 'Cuori recuperati: {n}',
     share: 'Condividi', copy: 'Copia', postX: 'Pubblica su 𝕏', copied: 'Copiato!',
-    shareText: '🌏 Trova il Paese [{mode}]: {score} punti! ({correct}/10 giuste, {time}{revives})\n#FindTheCountry', shareRevives: ', {n} cuori recuperati',
+    shareText: '🌏 Trova il Paese [{mode}]: {score} punti! ({correct}/10 giuste, {time}{revives})\n#FindTheCountry #techgym', shareRevives: ', {n} cuori recuperati',
   },
   ko: {
     label: '한국어',
@@ -150,7 +150,7 @@ window.I18N_LANGS = {
     reviveWatch: '▶ 광고 보고 회복', reviveSkip: '포기하기 ({s})', reviveLoading: '광고 불러오는 중…',
     reviveFail: '광고를 불러오지 못했어요', revived: '하트 1개 회복!', revivesUsed: '하트 회복 {n}회',
     share: '공유', copy: '복사', postX: '𝕏에 게시', copied: '복사했어요',
-    shareText: '🌏 나라 찾기【{mode}】 {score}점! ({correct}/10 정답 · {time}{revives})\n#나라찾기', shareRevives: ' · 하트 회복 {n}회',
+    shareText: '🌏 나라 찾기【{mode}】 {score}점! ({correct}/10 정답 · {time}{revives})\n#나라찾기 #techgym', shareRevives: ' · 하트 회복 {n}회',
   },
   zh: {
     label: '繁體中文',
@@ -176,7 +176,7 @@ window.I18N_LANGS = {
     reviveWatch: '▶ 觀看廣告恢復', reviveSkip: '放棄（{s}）', reviveLoading: '正在載入廣告…',
     reviveFail: '無法載入廣告', revived: '恢復了1顆愛心！', revivesUsed: '恢復愛心 {n}次',
     share: '分享', copy: '複製', postX: '發布到 𝕏', copied: '已複製',
-    shareText: '🌏 找國家【{mode}】{score}分！（答對{correct}/10題・時間 {time}{revives}）\n#找國家', shareRevives: '・恢復愛心{n}次',
+    shareText: '🌏 找國家【{mode}】{score}分！（答對{correct}/10題・時間 {time}{revives}）\n#找國家 #techgym', shareRevives: '・恢復愛心{n}次',
   },
   id: {
     label: 'Bahasa Indonesia',
@@ -201,7 +201,7 @@ window.I18N_LANGS = {
     reviveWatch: '▶ Tonton iklan', reviveSkip: 'Menyerah ({s})', reviveLoading: 'Memuat iklan…',
     reviveFail: 'Iklan tidak dapat dimuat', revived: 'Satu hati pulih!', revivesUsed: 'Hati dipulihkan: {n}',
     share: 'Bagikan', copy: 'Salin', postX: 'Posting di 𝕏', copied: 'Disalin!',
-    shareText: '🌏 Cari Negaranya [{mode}]: {score} poin! ({correct}/10 benar, {time}{revives})\n#FindTheCountry', shareRevives: ', {n} hati dipulihkan',
+    shareText: '🌏 Cari Negaranya [{mode}]: {score} poin! ({correct}/10 benar, {time}{revives})\n#FindTheCountry #techgym', shareRevives: ', {n} hati dipulihkan',
   },
   ru: {
     label: 'Русский',
@@ -226,7 +226,7 @@ window.I18N_LANGS = {
     reviveWatch: '▶ Смотреть рекламу', reviveSkip: 'Сдаться ({s})', reviveLoading: 'Загрузка рекламы…',
     reviveFail: 'Не удалось загрузить рекламу', revived: 'Одно сердце возвращено!', revivesUsed: 'Возвращено сердец: {n}',
     share: 'Поделиться', copy: 'Копировать', postX: 'Опубликовать в 𝕏', copied: 'Скопировано!',
-    shareText: '🌏 Найди страну [{mode}]: {score} очк.! ({correct}/10 верно, {time}{revives})\n#FindTheCountry', shareRevives: ', возвращено сердец: {n}',
+    shareText: '🌏 Найди страну [{mode}]: {score} очк.! ({correct}/10 верно, {time}{revives})\n#FindTheCountry #techgym', shareRevives: ', возвращено сердец: {n}',
   },
   vi: {
     label: 'Tiếng Việt',
@@ -251,7 +251,7 @@ window.I18N_LANGS = {
     reviveWatch: '▶ Xem quảng cáo để hồi tim', reviveSkip: 'Bỏ cuộc ({s})', reviveLoading: 'Đang tải quảng cáo…',
     reviveFail: 'Không tải được quảng cáo', revived: 'Đã hồi 1 tim!', revivesUsed: 'Hồi tim {n} lần',
     share: 'Chia sẻ', copy: 'Sao chép', postX: 'Đăng lên 𝕏', copied: 'Đã sao chép!',
-    shareText: '🌏 Tìm quốc gia [{mode}]: {score} điểm! ({correct}/10 câu đúng, {time}{revives})\n#FindTheCountry', shareRevives: ', hồi tim {n} lần',
+    shareText: '🌏 Tìm quốc gia [{mode}]: {score} điểm! ({correct}/10 câu đúng, {time}{revives})\n#FindTheCountry #techgym', shareRevives: ', hồi tim {n} lần',
   },
   tr: {
     label: 'Türkçe',
@@ -276,7 +276,7 @@ window.I18N_LANGS = {
     reviveWatch: '▶ Reklam izle', reviveSkip: 'Vazgeç ({s})', reviveLoading: 'Reklam yükleniyor…',
     reviveFail: 'Reklam yüklenemedi', revived: 'Bir kalp geri kazanıldı!', revivesUsed: 'Geri kazanılan kalp: {n}',
     share: 'Paylaş', copy: 'Kopyala', postX: '𝕏’te paylaş', copied: 'Kopyalandı!',
-    shareText: '🌏 Ülkeyi Bul [{mode}]: {score} puan! ({correct}/10 doğru, {time}{revives})\n#FindTheCountry', shareRevives: ', {n} kalp geri kazanıldı',
+    shareText: '🌏 Ülkeyi Bul [{mode}]: {score} puan! ({correct}/10 doğru, {time}{revives})\n#FindTheCountry #techgym', shareRevives: ', {n} kalp geri kazanıldı',
   },
   th: {
     label: 'ไทย',
@@ -301,7 +301,7 @@ window.I18N_LANGS = {
     reviveWatch: '▶ ดูโฆษณาเพื่อรับหัวใจคืน', reviveSkip: 'ยอมแพ้ ({s})', reviveLoading: 'กำลังโหลดโฆษณา…',
     reviveFail: 'โหลดโฆษณาไม่ได้', revived: 'ได้หัวใจคืน 1 ดวง!', revivesUsed: 'รับหัวใจคืน {n} ครั้ง',
     share: 'แชร์', copy: 'คัดลอก', postX: 'โพสต์บน 𝕏', copied: 'คัดลอกแล้ว!',
-    shareText: '🌏 หาประเทศ [{mode}]: {score} คะแนน! (ถูก {correct}/10 ข้อ, {time}{revives})\n#FindTheCountry', shareRevives: ', รับหัวใจคืน {n} ครั้ง',
+    shareText: '🌏 หาประเทศ [{mode}]: {score} คะแนน! (ถูก {correct}/10 ข้อ, {time}{revives})\n#FindTheCountry #techgym', shareRevives: ', รับหัวใจคืน {n} ครั้ง',
   },
   ar: {
     label: 'العربية',
@@ -327,6 +327,6 @@ window.I18N_LANGS = {
     reviveWatch: '▶ شاهد إعلانًا للاستعادة', reviveSkip: 'استسلم ({s})', reviveLoading: 'جارٍ تحميل الإعلان…',
     reviveFail: 'تعذّر تحميل الإعلان', revived: 'استعدت قلبًا واحدًا!', revivesUsed: 'القلوب المستعادة: {n}',
     share: 'مشاركة', copy: 'نسخ', postX: 'انشر على 𝕏', copied: 'تم النسخ!',
-    shareText: '🌏 ابحث عن الدولة [{mode}]: {score} نقطة! ({correct}/10 صحيحة، {time}{revives})\n#FindTheCountry', shareRevives: '، القلوب المستعادة: {n}',
+    shareText: '🌏 ابحث عن الدولة [{mode}]: {score} نقطة! ({correct}/10 صحيحة، {time}{revives})\n#FindTheCountry #techgym', shareRevives: '، القلوب المستعادة: {n}',
   },
 };
