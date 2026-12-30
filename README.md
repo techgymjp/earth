@@ -92,4 +92,4 @@ AdMob のアプリ ID は `android/app/src/main/res/values/strings.xml` の `adm
 
 ## OGP 画像
 
-`ogp.jpg`（1200×630）は `tools/ogp.html` をブラウザで 1200×630 のウィンドウで開き、スクリーンショットして作っています。
+`ogp.jpg`（1200×630、シェア用画像）は、全言語共通で使うため文字を入れていません。`tools/ogp-plain.html` をブラウザで 1200×630 のウィンドウで開き、スクリーンショットして JPEG（300KB 以下）にしています。（`tools/ogp.html` は前の、題名入りの版です）
